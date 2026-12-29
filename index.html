@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>28/12 • Uma Carta Para Você</title>
+
+  <!-- Fontes românticas e legíveis no iPhone -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fundo animado com estrelas, brilhos e pétalas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Barra superior discreta -->
+  <header class="top-bar">
+    <div class="date-pill" aria-label="Nossa data especial: 28 de dezembro">
+      <span class="date-dot" aria-hidden="true"></span>
+      <span>28 • 12</span>
+    </div>
+
+    <button
+      id="music-toggle"
+      class="music-btn hidden"
+      type="button"
+      aria-label="Pausar ou tocar música"
+      aria-pressed="false"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="music-label">Música</span>
+    </button>
+  </header>
+
+  <!-- Elemento de áudio opcional (coloque um musica.mp3 na pasta e ative no script.js) -->
+  <audio id="bg-audio" loop playsinline preload="auto"></audio>
+
+  <main class="stage">
+    <!-- CENA 1: ENVELOPE FECHADO / ABRINDO -->
+    <section id="envelope-scene" class="envelope-scene" aria-label="Envelope da carta">
+      <p class="intro-kicker">Nossa data especial • 28 de Dezembro</p>
+      <h1 class="intro-title">Uma carta para você</h1>
+
+      <div
+        id="envelope"
+        class="envelope"
+        role="button"
+        tabindex="0"
+        aria-label="Toque para abrir a carta"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <!-- Corpo traseiro do envelope -->
+        <div class="envelope-back"></div>
+
+        <!-- Prévia da folha subindo de dentro do envelope -->
+        <div class="letter-preview" aria-hidden="true">
+          <div class="letter-preview-inner">
+            <span class="preview-date">28 / 12</span>
+            <span class="preview-line"></span>
+            <span class="preview-line short"></span>
+            <span class="preview-line"></span>
+            <span class="preview-heart">♥</span>
+          </div>
+        </div>
+
+        <!-- Dobras frontais do envelope -->
+        <div class="envelope-front" aria-hidden="true">
+          <div class="fold fold-left"></div>
+          <div class="fold fold-right"></div>
+          <div class="fold fold-bottom"></div>
+        </div>
+
+        <!-- Aba superior que abre em 3D -->
+        <div class="envelope-flap" aria-hidden="true">
+          <div class="flap-face flap-outer"></div>
+          <div class="flap-face flap-inner"></div>
+        </div>
+
+        <!-- Selo de cera central -->
+        <div id="wax-seal" class="wax-seal" aria-hidden="true">
+          <div class="wax-ring"></div>
+          <span class="wax-date">28/12</span>
+          <span class="wax-heart">♥</span>
+        </div>
+      </div>
+
+      <p id="tap-hint" class="tap-hint">
+        <span class="tap-pulse" aria-hidden="true"></span>
+        Toque no selo para abrir
+      </p>
+    </section>
+
+    <!-- CENA 2: CARTA ABERTA PARA LEITURA -->
+    <section
+      id="letter-modal"
+      class="letter-modal"
+      aria-hidden="true"
+      aria-label="Conteúdo da carta"
+    >
+      <article class="letter-paper">
+        <div class="letter-inner">
+          <header class="letter-header reveal-item">
+          <div class="ornament" aria-hidden="true">✦ ♥ ✦</div>
+          <p class="letter-date-label">28 de Dezembro</p>
+          <h2 class="letter-heading">O início do nosso para sempre</h2>
+        </header>
+
+        <!-- Contador ao vivo desde o pedido de namoro (configurável no script.js) -->
+        <div class="since-box reveal-item" aria-live="polite">
+          <span class="since-caption">Juntos oficialmente desde 28/12</span>
+          <div id="love-counter" class="since-counter">Carregando...</div>
+        </div>
+
+        <!-- ============================================================
+             CONTEÚDO DA CARTA
+             ============================================================ -->
+        <div class="letter-body">
+          <p class="salutation reveal-item">Oi amor,</p>
+
+          <p class="reveal-item">
+            Eu sei que te entreguei uma carta recente, mas essa aqui é para um momento especial e um
+            dia especial: <strong>28/12</strong>, a nossa data. Sei que ontem não saiu como você
+            queria na parte do pedido, mas eu decidi que não queria estragar aquele momento onde
+            tínhamos um jantar perfeito, uma decoração perfeita e uma noite perfeita. A noite em si
+            — aquele dia em si — era o dia para ser perfeito para você.
+          </p>
+
+          <p class="reveal-item">
+            Claro que não ia influenciar na sua decisão e, mesmo se você não aceitasse, a gente ia
+            tentar outras vezes, porque eu não iria desistir de você. Você vale a pena. Eu te amo
+            muito e só tenho a agradecer por todas as coisas que você já me proporcionou — não só
+            por como você me faz sentir, mas por me fazer ser uma pessoa muito melhor.
+          </p>
+
+          <p class="reveal-item">
+            Eu gosto muito de você e gosto de estar com você. Queria te agradecer por me fazer
+            trazer a melhor versão de mim, por me fazer buscar ser melhor, não só por você, mas por
+            mim também. Eu me sinto muito melhor em muitas coisas que agora já estou resolvido e em
+            muitas outras nas quais ainda estou trabalhando. Você me faz ir atrás.
+          </p>
+
+          <p class="reveal-item">
+            Quando você chegou na minha vida, ela estava sem cor. Era tudo a mesma coisa todo dia, e
+            a melhor coisa que eu fiz foi ter voltado a falar com você, porque você entrou na minha
+            vida e mudou ela completamente. Você deu cor para ela novamente. Não mudou de uma forma
+            ruim — você mudou para uma coisa melhor, me fez sair da zona de conforto.
+          </p>
+
+          <p class="reveal-item">
+            Amor, para mim ontem foi um dia muito especial. Você não sabe o quanto eu fiquei feliz
+            de você estar lá comigo, mesmo com o universo arranjando coisas para a gente não
+            conseguir ir — mas tudo deu certo no final. Inclusive até a previsão do tempo estava
+            errada: não choveu e fez um calor da pega hoje! Mas foi incrível — guerrinha de balão,
+            jogamos vôlei, banheira... poxa, momentos extraordinários com você.
+          </p>
+
+          <p class="reveal-item">
+            E eu espero te proporcionar toda essa felicidade e momentos felizes que você me
+            proporciona. Eu espero ser muito bom para você, porque você é uma pessoa incrível e
+            merece muito — merece muito, muito mesmo. Eu te amo, tá? E pode ter certeza que eu vou
+            me esforçar para ser a melhor pessoa que você já conheceu. Obrigado por tudo. E claro,
+            vai ter muito mais desses momentos, porque eles são tão gostosos que não seria justo a
+            gente não fazer mais vezes.
+          </p>
+
+          <p class="reveal-item">
+            Enfim, queria dizer que dia <strong>28/12</strong> é o nosso dia e que foi a melhor
+            decisão que eu já tomei na minha vida. Bom, com essa data a gente consegue dois
+            presentes, né? Um de Natal e um de namoro. Mas a gente vai construindo tradições no
+            nosso relacionamento e espero que uma delas seja essa, né?
+          </p>
+
+          <p class="reveal-item">
+            Bom, amei sua cartinha. Ela significou muito para mim e você expressar seus sentimentos
+            daquela forma é incrível — eu fiquei feliz demais. Obrigado por esses dois dias, que
+            foram os melhores da minha vida.
+          </p>
+
+          <p class="closing reveal-item">
+            <span class="signature">Eu te amo ♥</span>
+          </p>
+        </div>
+
+        <footer class="letter-actions reveal-item">
+          <button id="love-burst-btn" class="btn btn-primary" type="button">
+            <span aria-hidden="true">♥</span>
+            <span>Espalhar corações</span>
+          </button>
+
+          <button id="close-letter-btn" class="btn btn-ghost" type="button">
+            Guardar no envelope
+          </button>
+        </footer>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
